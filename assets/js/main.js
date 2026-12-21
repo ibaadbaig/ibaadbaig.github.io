@@ -247,26 +247,23 @@ const SITE_CONFIG = {
     btn.textContent = "Sending...";
     note.textContent = "";
 
-    fetch("https://formsubmit.co/ajax/" + SITE_CONFIG.email, {
+    fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({
+        access_key: "61c01003-b74b-4b0a-be86-85fc4888c72a",
         name: name,
         email: email,
         project_type: subject,
         message: message,
-        _replyto: email,
-        _subject: "New project enquiry: " + subject,
-        _template: "table",
-        _captcha: "false",
-        _url: window.location.protocol.indexOf("http") === 0
-          ? window.location.href
-          : "https://ibaadbaig.github.io/portfolio/contact.html"
+        replyto: email,
+        subject: "New project enquiry: " + subject,
+        from_name: "Ibaad Baig Portfolio"
       })
     })
       .then(function (r) { return r.json(); })
       .then(function (data) {
-        if (String(data.success) === "true") {
+        if (data.success === true) {
           note.textContent = "";
           form.reset();
           showFormPopup(true, "Message sent successfully",
