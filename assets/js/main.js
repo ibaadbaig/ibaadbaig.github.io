@@ -57,7 +57,8 @@ const SITE_CONFIG = {
   });
 
   /* ---------- Active nav link (per page) ---------- */
-  const currentPage = window.location.pathname.split("/").pop() || "index.html";
+  let currentPage = window.location.pathname.split("/").pop() || "index.html";
+  if (currentPage.indexOf(".") === -1) currentPage += ".html";
   nav.querySelectorAll(".nav-link").forEach(function (link) {
     link.classList.toggle("is-active", link.getAttribute("href") === currentPage);
   });
