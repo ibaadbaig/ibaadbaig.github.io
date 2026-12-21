@@ -1,0 +1,300 @@
+/* ============================================================
+   IBAAD BAIG | Portfolio interactions
+   EDIT ME: add your real contact details below.
+   ============================================================ */
+const SITE_CONFIG = {
+  email: "ibaadbaig777@gmail.com",
+  whatsapp: "923265491606" // +92 326 5491606
+};
+
+(function () {
+  "use strict";
+
+  /* ---------- Contact placeholders ---------- */
+  document.querySelectorAll("[data-placeholder]").forEach(function (link) {
+    const key = link.getAttribute("data-placeholder");
+    const value = SITE_CONFIG[key];
+    if (!value) {
+      link.addEventListener("click", function (e) { e.preventDefault(); });
+      return;
+    }
+    link.removeAttribute("data-placeholder");
+    if (key === "email") {
+      link.href = "mailto:" + value;
+      link.textContent = value;
+    } else if (key === "whatsapp") {
+      link.href = "https://wa.me/" + value.replace(/\D/g, "");
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "+" + value.replace(/\D/g, "");
+    }
+  });
+
+  /* ---------- Header + progress ---------- */
+  const header = document.querySelector(".site-header");
+  const progress = document.getElementById("progressBar");
+  function onScroll() {
+    header.classList.toggle("is-scrolled", window.scrollY > 10);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Mobile menu ---------- */
+  const toggle = document.getElementById("menuToggle");
+  const nav = document.getElementById("mainNav");
+  toggle.addEventListener("click", function () {
+    const open = nav.classList.toggle("is-open");
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  });
+  nav.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      nav.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  /* ---------- Active nav link (per page) ---------- */
+  const currentPage = window.location.pathname.split("/").pop() || "index.html";
+  nav.querySelectorAll(".nav-link").forEach(function (link) {
+    link.classList.toggle("is-active", link.getAttribute("href") === currentPage);
+  });
+
+  /* ---------- Scroll reveal ---------- */
+  const revealObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(function (el) { revealObserver.observe(el); });
+
+  /* ---------- Work filters ---------- */
+  const filterBtns = document.querySelectorAll(".filter-btn");
+  const projects = document.querySelectorAll(".project");
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      filterBtns.forEach(function (b) { b.classList.remove("is-active"); });
+      btn.classList.add("is-active");
+      const filter = btn.getAttribute("data-filter");
+      projects.forEach(function (project) {
+        const show = filter === "all" || project.getAttribute("data-category") === filter;
+        project.classList.toggle("is-hidden", !show);
+        if (show) project.classList.add("is-visible");
+      });
+    });
+  });
+
+  /* ---------- Lightbox ---------- */
+  const lightbox = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lightboxImg");
+  const lbTitle = document.getElementById("lightboxTitle");
+  const lbDesc = document.getElementById("lightboxDesc");
+  const lbCategory = document.getElementById("lightboxCategory");
+  const lbYear = document.getElementById("lightboxYear");
+  const lbClose = document.getElementById("lightboxClose");
+  let lastFocused = null;
+  let lbItems = [];
+  let lbIndex = 0;
+
+  /* Prev / next controls, added here so every page gets them */
+  const lbPrev = document.createElement("button");
+  lbPrev.className = "lightbox-nav lightbox-prev";
+  lbPrev.setAttribute("aria-label", "Previous image");
+  lbPrev.innerHTML = "&#8592;";
+  const lbNext = document.createElement("button");
+  lbNext.className = "lightbox-nav lightbox-next";
+  lbNext.setAttribute("aria-label", "Next image");
+  lbNext.innerHTML = "&#8594;";
+  const lbCount = document.createElement("p");
+  lbCount.className = "lightbox-count";
+  lbCount.setAttribute("aria-live", "polite");
+  lightbox.appendChild(lbPrev);
+  lightbox.appendChild(lbNext);
+  lightbox.appendChild(lbCount);
+
+  function showLightboxItem() {
+    const button = lbItems[lbIndex];
+    if (!button) return;
+    const img = button.querySelector("img");
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lbTitle.textContent = button.getAttribute("data-title");
+    lbDesc.textContent = button.getAttribute("data-desc");
+    lbCategory.textContent = button.getAttribute("data-category-label");
+    lbYear.textContent = button.getAttribute("data-year");
+    lbCount.textContent = (lbIndex + 1) + " / " + lbItems.length;
+    const single = lbItems.length < 2;
+    lbPrev.hidden = single;
+    lbNext.hidden = single;
+    lbCount.hidden = single;
+    /* Preload neighbours so arrows feel instant */
+    [lbIndex - 1, lbIndex + 1].forEach(function (i) {
+      const near = lbItems[(i + lbItems.length) % lbItems.length];
+      if (near) { const pre = new Image(); pre.src = near.querySelector("img").src; }
+    });
+  }
+  function stepLightbox(dir) {
+    if (lbItems.length < 2) return;
+    lbIndex = (lbIndex + dir + lbItems.length) % lbItems.length;
+    showLightboxItem();
+  }
+  function openLightbox(button) {
+    /* Only the images visible on this page right now (respects filters) */
+    lbItems = Array.prototype.filter.call(
+      document.querySelectorAll("[data-lightbox]"),
+      function (b) { return b.getClientRects().length > 0; }
+    );
+    lbIndex = Math.max(0, lbItems.indexOf(button));
+    lastFocused = button;
+    showLightboxItem();
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+    lbClose.focus();
+  }
+  function closeLightbox() {
+    lightbox.hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocused) lastFocused.focus();
+  }
+  document.querySelectorAll("[data-lightbox]").forEach(function (button) {
+    button.addEventListener("click", function () { openLightbox(button); });
+  });
+  lbClose.addEventListener("click", closeLightbox);
+  lbPrev.addEventListener("click", function () { stepLightbox(-1); });
+  lbNext.addEventListener("click", function () { stepLightbox(1); });
+  lightbox.addEventListener("click", function (e) { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener("keydown", function (e) {
+    if (lightbox.hidden) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") stepLightbox(-1);
+    if (e.key === "ArrowRight") stepLightbox(1);
+  });
+  let touchX = null;
+  lightbox.addEventListener("touchstart", function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
+  lightbox.addEventListener("touchend", function (e) {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 48) stepLightbox(dx < 0 ? 1 : -1);
+    touchX = null;
+  }, { passive: true });
+
+  /* ---------- Services accordion ---------- */
+  document.querySelectorAll(".service").forEach(function (service) {
+    const head = service.querySelector(".service-head");
+    head.addEventListener("click", function () {
+      const wasOpen = service.classList.contains("is-open");
+      document.querySelectorAll(".service.is-open").forEach(function (s) {
+        s.classList.remove("is-open");
+        s.querySelector(".service-head").setAttribute("aria-expanded", "false");
+      });
+      if (!wasOpen) {
+        service.classList.add("is-open");
+        head.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  /* ---------- Contact form: sends straight to Ibaad's email ---------- */
+
+  function showFormPopup(ok, title, text) {
+    const popup = document.getElementById("formPopup");
+    if (!popup) return;
+    popup.classList.toggle("is-error", !ok);
+    document.getElementById("popupTitle").textContent = title;
+    document.getElementById("popupText").textContent = text;
+    document.getElementById("popupIcon").innerHTML = ok
+      ? '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>'
+      : '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v9"/><circle cx="12" cy="18.5" r="1" fill="currentColor"/></svg>';
+    popup.hidden = false;
+    document.body.style.overflow = "hidden";
+    popup.querySelector("[data-popup-close].btn, button[data-popup-close]").focus();
+  }
+  document.querySelectorAll("[data-popup-close]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      document.getElementById("formPopup").hidden = true;
+      document.body.style.overflow = "";
+    });
+  });
+  document.addEventListener("keydown", function (e) {
+    const popup = document.getElementById("formPopup");
+    if (e.key === "Escape" && popup && !popup.hidden) {
+      popup.hidden = true;
+      document.body.style.overflow = "";
+    }
+  });
+  const form = document.getElementById("contactForm");
+  const note = document.getElementById("formNote");
+  if (form) form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const name = document.getElementById("fieldName").value.trim();
+    const email = document.getElementById("fieldEmail").value.trim();
+    const subject = document.getElementById("fieldSubject").value;
+    const message = document.getElementById("fieldMessage").value.trim();
+    const btn = document.getElementById("submitBtn");
+
+    if (!name || !email || !message || email.indexOf("@") === -1) {
+      note.textContent = "Please add your name, a valid email and a few words about the project.";
+      note.classList.add("is-error");
+      return;
+    }
+    note.classList.remove("is-error");
+    btn.disabled = true;
+    btn.textContent = "Sending...";
+    note.textContent = "";
+
+    fetch("https://formsubmit.co/ajax/" + SITE_CONFIG.email, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        project_type: subject,
+        message: message,
+        _replyto: email,
+        _subject: "New project enquiry: " + subject,
+        _template: "table",
+        _captcha: "false",
+        _url: window.location.protocol.indexOf("http") === 0
+          ? window.location.href
+          : "https://ibaadbaig.github.io/portfolio/contact.html"
+      })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (String(data.success) === "true") {
+          note.textContent = "";
+          form.reset();
+          showFormPopup(true, "Message sent successfully",
+            "Thank you, " + name.split(" ")[0] + ". Your message has been sent to Ibaad Baig. He will reply to your email soon.");
+        } else {
+          note.textContent = "";
+          showFormPopup(false, "Message could not be sent",
+            "Sorry, something went wrong. Please email me directly at " + SITE_CONFIG.email + " or message me on WhatsApp.");
+        }
+      })
+      .catch(function () {
+        note.textContent = "";
+        showFormPopup(false, "Message could not be sent",
+          "Sorry, something went wrong. Please email me directly at " + SITE_CONFIG.email + " or message me on WhatsApp.");
+      })
+      .then(function () {
+        btn.disabled = false;
+        btn.textContent = "Send Message";
+      });
+  });
+  /* ---------- Footer year ---------- */
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+
+/* Back to top: always scroll to the very top */
+document.querySelectorAll(".back-top").forEach(function (link) {
+  link.addEventListener("click", function (event) {
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
