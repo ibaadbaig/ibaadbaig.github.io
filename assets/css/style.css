@@ -511,15 +511,14 @@ a:hover .arrow,a:focus-visible .arrow,button:hover .arrow,.project-card:hover .p
 .main-nav{gap:28px}
 .ebooks{background:var(--paper)}
 .ebook{
-  display:grid;grid-template-columns:.82fr 1.18fr;gap:64px;align-items:start;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start;
   background:var(--white);border:2px solid var(--black);border-radius:24px;padding:42px;
 }
 .ebook-cover{
-  position:relative;display:block;border-radius:18px;overflow:hidden;background:#f3f1ec;
+  position:sticky;top:110px;display:block;border-radius:18px;overflow:hidden;background:#f3f1ec;
   border:1px solid var(--line);
 }
-.ebook-cover img{width:100%;height:auto;display:block;transition:transform .6s var(--ease)}
-.ebook-cover:hover img{transform:scale(1.03)}
+.ebook-cover img{width:100%;height:auto;display:block}
 .ebook-price{
   position:absolute;left:18px;bottom:18px;background:var(--red);color:var(--white);
   font-weight:900;font-size:1.05rem;padding:10px 18px;border-radius:999px;
@@ -549,7 +548,7 @@ a:hover .arrow,a:focus-visible .arrow,button:hover .arrow,.project-card:hover .p
 .ebook-note strong{color:var(--black);font-size:1.15rem}
 @media (max-width:900px){
   .ebook{grid-template-columns:1fr;gap:40px;padding:30px}
-  .ebook-cover{max-width:520px}
+  .ebook-cover{max-width:640px;position:static}
 }
 @media (max-width:620px){
   .ebook{padding:22px}
