@@ -515,7 +515,7 @@ a:hover .arrow,a:focus-visible .arrow,button:hover .arrow,.project-card:hover .p
   background:var(--white);border:2px solid var(--black);border-radius:24px;padding:42px;
 }
 .ebook-cover{
-  position:sticky;top:110px;display:block;border-radius:18px;overflow:hidden;background:#f3f1ec;
+  position:relative;display:block;border-radius:18px;overflow:hidden;background:#f3f1ec;
   border:1px solid var(--line);
 }
 .ebook-cover img{width:100%;height:auto;display:block}
