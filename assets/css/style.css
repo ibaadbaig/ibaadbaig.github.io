@@ -685,7 +685,7 @@ html[data-theme="dark"] .ebook-body .ebook-kicker{color:var(--red)}
 .note-word:hover::after,.note-word:focus-visible::after,.note-word.is-note-open::after{
   opacity:1;transform:translateY(0) rotate(-4deg);
 }
-.note-word.note-home::after{left:calc(100% + 235px);top:-.45em;max-width:210px}
+.note-word.note-home::after{left:78%;top:calc(100% + 14px);max-width:155px;font-size:1.8rem}
 .note-word.note-about::after{top:calc(-.22em + 6px)}
 .note-word.note-below::after{
   left:.05em;top:calc(100% + 12px);max-width:none;white-space:nowrap;
