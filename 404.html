@@ -22,6 +22,11 @@
     .arrow{display:inline-block;font-weight:900;-webkit-text-stroke:.6px currentColor;transition:transform .35s cubic-bezier(.22,1,.36,1)}
     a:hover .arrow{transform:rotate(-45deg)}
     a.btn:hover{background:#fff;border-color:#fff;color:#000}
+    .burst-dot{position:fixed;z-index:9999;border-radius:50%;background:#C90500;pointer-events:none;
+      transform:translate(-50%,-50%);animation:burst-dot .8s cubic-bezier(.17,.67,.3,1) forwards}
+    .burst-dot.is-ink{background:#fff}
+    @keyframes burst-dot{to{transform:translate(calc(-50% + var(--burst-x)),calc(-50% + var(--burst-y))) scale(.35);opacity:0}}
+    @media (prefers-reduced-motion:reduce){.burst-dot{display:none}}
   </style>
 </head>
 <body>
@@ -31,5 +36,26 @@
     <p>This page doesn&rsquo;t exist, but plenty of good design does. Head back to the portfolio.</p>
     <a class="btn" href="./">Back to Home <span class="arrow" aria-hidden="true">&#8594;</span></a>
   </div>
+  <script>
+    document.addEventListener("click", function (e) {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      for (var i = 0; i < 18; i++) {
+        var dot = document.createElement("span");
+        var angle = (Math.PI * 2 * i / 18) + (Math.random() * 0.45 - 0.22);
+        var distance = 38 + Math.random() * 58;
+        var size = 4 + Math.random() * 6;
+        dot.className = "burst-dot" + (i % 4 === 0 ? " is-ink" : "");
+        dot.setAttribute("aria-hidden", "true");
+        dot.style.left = e.clientX + "px";
+        dot.style.top = e.clientY + "px";
+        dot.style.width = size + "px";
+        dot.style.height = size + "px";
+        dot.style.setProperty("--burst-x", Math.cos(angle) * distance + "px");
+        dot.style.setProperty("--burst-y", Math.sin(angle) * distance + "px");
+        document.body.appendChild(dot);
+        (function (el) { setTimeout(function () { el.remove(); }, 840); })(dot);
+      }
+    });
+  </script>
 </body>
 </html>

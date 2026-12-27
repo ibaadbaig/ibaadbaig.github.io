@@ -708,3 +708,17 @@ html[data-theme="dark"] .ebook-body .ebook-kicker{color:var(--red)}
 @media (prefers-reduced-motion:reduce){
   .note-word::before,.note-word::after{transition:none}
 }
+
+/* Click burst: red dot confetti */
+.burst-dot{
+  position:fixed;z-index:9999;border-radius:50%;background:var(--red);
+  pointer-events:none;transform:translate(-50%,-50%);
+  animation:burst-dot .8s cubic-bezier(.17,.67,.3,1) forwards;
+}
+.burst-dot.is-ink{background:var(--ink)}
+@keyframes burst-dot{
+  to{transform:translate(calc(-50% + var(--burst-x)),calc(-50% + var(--burst-y))) scale(.35);opacity:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .burst-dot{display:none}
+}

@@ -58,6 +58,29 @@ const SITE_CONFIG = {
     }
   });
 
+  /* ---------- Click burst: red dot confetti ---------- */
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  document.addEventListener("click", function (e) {
+    if (reduceMotion.matches) return;
+    if (e.target.closest("input, textarea, select, [contenteditable]")) return;
+    for (let i = 0; i < 18; i++) {
+      const dot = document.createElement("span");
+      const angle = (Math.PI * 2 * i / 18) + (Math.random() * 0.45 - 0.22);
+      const distance = 38 + Math.random() * 58;
+      const size = 4 + Math.random() * 6;
+      dot.className = "burst-dot" + (i % 4 === 0 ? " is-ink" : "");
+      dot.setAttribute("aria-hidden", "true");
+      dot.style.left = e.clientX + "px";
+      dot.style.top = e.clientY + "px";
+      dot.style.width = size + "px";
+      dot.style.height = size + "px";
+      dot.style.setProperty("--burst-x", Math.cos(angle) * distance + "px");
+      dot.style.setProperty("--burst-y", Math.sin(angle) * distance + "px");
+      document.body.appendChild(dot);
+      window.setTimeout(function () { dot.remove(); }, 840);
+    }
+  });
+
   /* ---------- Contact placeholders ---------- */
   document.querySelectorAll("[data-placeholder]").forEach(function (link) {
     const key = link.getAttribute("data-placeholder");
