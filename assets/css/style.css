@@ -663,3 +663,45 @@ html[data-theme="dark"] .ebook-note strong{color:#F5F5F2}
   html[data-theme="dark"] .nav-link{color:#F5F5F2}
 }
 html[data-theme="dark"] .ebook-body .ebook-kicker{color:var(--red)}
+
+/* Handwritten note on the italic heading word */
+.note-word{position:relative;display:inline-block;cursor:pointer;outline:none}
+.note-word::before{
+  content:"";position:absolute;inset:-.08em -.16em;border:2px solid var(--red);
+  border-radius:50%;opacity:0;transform:scale(.94) rotate(-2deg);
+  transition:opacity .3s var(--ease),transform .3s var(--ease);pointer-events:none;
+}
+.note-word::after{
+  content:attr(data-note);position:absolute;left:calc(100% + 36px);top:-.22em;z-index:20;
+  width:max-content;max-width:235px;padding:4px 6px;color:var(--red);
+  text-shadow:0 2px 14px var(--paper),0 0 3px var(--paper);
+  font-family:"Caveat","Instrument Serif",Georgia,serif;font-size:clamp(1.7rem,2.5vw,2.2rem);
+  font-style:normal;font-weight:700;letter-spacing:0;line-height:1.02;text-align:left;
+  opacity:0;transform:translateY(8px) rotate(-4deg);transform-origin:left center;
+  transition:opacity .3s var(--ease),transform .3s var(--ease);pointer-events:none;
+}
+.note-word:hover::before,.note-word:focus-visible::before,.note-word.is-note-open::before{
+  opacity:1;transform:scale(1) rotate(-2deg);
+}
+.note-word:hover::after,.note-word:focus-visible::after,.note-word.is-note-open::after{
+  opacity:1;transform:translateY(0) rotate(-4deg);
+}
+.note-word.note-far::after{left:calc(100% + 205px)}
+.note-word.note-below::after{left:.05em;top:calc(100% + 20px);transform-origin:left top}
+html[data-theme="dark"] .note-word::after{text-shadow:0 2px 14px #0a0a0a,0 0 3px #0a0a0a}
+@media (max-width:760px){
+  .note-word::after{
+    position:fixed;left:16px;right:16px;top:auto;bottom:16px;width:auto;max-width:none;
+    padding:10px 16px 12px;border:1px solid var(--line);border-radius:16px;background:var(--paper);
+    box-shadow:0 18px 38px rgba(0,0,0,.22);font-size:1.75rem;text-align:center;
+    transform:translateY(12px) rotate(-1deg);transform-origin:center bottom;
+  }
+  .note-word.note-far::after,.note-word.note-below::after{left:16px;top:auto}
+  html[data-theme="dark"] .note-word::after{background:#171717;border-color:#333}
+  .note-word:hover::after,.note-word:focus-visible::after,.note-word.is-note-open::after{
+    transform:translateY(0) rotate(-1deg);
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .note-word::before,.note-word::after{transition:none}
+}

@@ -39,6 +39,25 @@ const SITE_CONFIG = {
     if (e.key === "ibaad-theme") applyTheme(e.newValue === "dark" ? "dark" : "light", false);
   });
 
+  /* ---------- Handwritten heading note (tap support) ---------- */
+  const noteWords = document.querySelectorAll(".note-word");
+  noteWords.forEach(function (word) {
+    word.addEventListener("click", function (e) {
+      e.stopPropagation();
+      const wasOpen = word.classList.contains("is-note-open");
+      noteWords.forEach(function (other) { other.classList.remove("is-note-open"); });
+      if (!wasOpen) word.classList.add("is-note-open");
+    });
+  });
+  document.addEventListener("click", function () {
+    noteWords.forEach(function (word) { word.classList.remove("is-note-open"); });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      noteWords.forEach(function (word) { word.classList.remove("is-note-open"); });
+    }
+  });
+
   /* ---------- Contact placeholders ---------- */
   document.querySelectorAll("[data-placeholder]").forEach(function (link) {
     const key = link.getAttribute("data-placeholder");
