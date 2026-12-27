@@ -674,7 +674,6 @@ html[data-theme="dark"] .ebook-body .ebook-kicker{color:var(--red)}
 .note-word::after{
   content:attr(data-note);position:absolute;left:calc(100% + 36px);top:-.22em;z-index:20;
   width:max-content;max-width:235px;padding:4px 6px;color:var(--red);
-  text-shadow:0 2px 14px var(--paper),0 0 3px var(--paper);
   font-family:"Caveat","Instrument Serif",Georgia,serif;font-size:clamp(1.7rem,2.5vw,2.2rem);
   font-style:normal;font-weight:700;letter-spacing:0;line-height:1.02;text-align:left;
   opacity:0;transform:translateY(8px) rotate(-4deg);transform-origin:left center;
@@ -686,17 +685,21 @@ html[data-theme="dark"] .ebook-body .ebook-kicker{color:var(--red)}
 .note-word:hover::after,.note-word:focus-visible::after,.note-word.is-note-open::after{
   opacity:1;transform:translateY(0) rotate(-4deg);
 }
-.note-word.note-far::after{left:calc(100% + 205px)}
-.note-word.note-below::after{left:.05em;top:calc(100% + 20px);transform-origin:left top}
-html[data-theme="dark"] .note-word::after{text-shadow:0 2px 14px #0a0a0a,0 0 3px #0a0a0a}
+.note-word.note-home::after{left:calc(100% + 235px);top:-.45em;max-width:210px}
+.note-word.note-about::after{top:calc(-.22em + 6px)}
+.note-word.note-below::after{
+  left:.05em;top:calc(100% + 12px);max-width:none;white-space:nowrap;
+  font-size:clamp(1.55rem,2.2vw,2rem);transform-origin:left top;
+}
+.note-word.note-ebooks::after{left:calc(100% - 20px);top:calc(100% + 18px);max-width:none;white-space:nowrap;font-size:clamp(1.6rem,2.3vw,2rem)}
 @media (max-width:760px){
   .note-word::after{
     position:fixed;left:16px;right:16px;top:auto;bottom:16px;width:auto;max-width:none;
     padding:10px 16px 12px;border:1px solid var(--line);border-radius:16px;background:var(--paper);
-    box-shadow:0 18px 38px rgba(0,0,0,.22);font-size:1.75rem;text-align:center;
+    box-shadow:0 18px 38px rgba(0,0,0,.22);font-size:1.75rem;text-align:center;white-space:normal;
     transform:translateY(12px) rotate(-1deg);transform-origin:center bottom;
   }
-  .note-word.note-far::after,.note-word.note-below::after{left:16px;top:auto}
+  .note-word.note-home::after,.note-word.note-about::after,.note-word.note-below::after,.note-word.note-ebooks::after{left:16px;top:auto;white-space:normal}
   html[data-theme="dark"] .note-word::after{background:#171717;border-color:#333}
   .note-word:hover::after,.note-word:focus-visible::after,.note-word.is-note-open::after{
     transform:translateY(0) rotate(-1deg);
