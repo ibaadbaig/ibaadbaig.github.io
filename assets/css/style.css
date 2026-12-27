@@ -585,7 +585,6 @@ html[data-theme="dark"] .theme-icon-sun{display:block}
 
 /* Dark appearance: light theme above stays exactly as the default */
 html[data-theme="dark"]{
-  --red:#E8110C;
   --ink:#F5F5F2;
   --grey:#B8B8B3;
   --line:#2B2B2B;
