@@ -266,7 +266,7 @@ button{font-family:inherit;cursor:pointer;background:none;border:none;color:inhe
 .job-role{color:var(--red);font-weight:800;margin:8px 0 20px}
 .job-points{list-style:none;display:grid;gap:12px;color:#3d3d3d}
 .job-points li{padding-left:22px;position:relative}
-.job-points li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;background:var(--red)}
+.job-points li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--red)}
 .tools{margin-top:104px}
 .tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-bottom:40px}
 .tool{border:2px solid var(--black);padding:34px;transition:.35s var(--ease)}
@@ -541,7 +541,7 @@ a:hover .arrow,a:focus-visible .arrow,button:hover .arrow,.project-card:hover .p
   list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;color:#3d3d3d;
 }
 .ebook-list li{padding-left:22px;position:relative}
-.ebook-list li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;background:var(--red)}
+.ebook-list li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--red)}
 .ebook-for{margin-top:30px}
 .ebook-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:34px}
 .ebook-note{font-weight:700;color:var(--grey)}
