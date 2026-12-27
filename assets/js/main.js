@@ -81,6 +81,23 @@ const SITE_CONFIG = {
     }
   });
 
+  /* ---------- Magnetic buttons (subtle, desktop only) ---------- */
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !reduceMotion.matches) {
+    document.querySelectorAll(".btn:not(.btn-submit)").forEach(function (btn) {
+      btn.addEventListener("mousemove", function (e) {
+        const rect = btn.getBoundingClientRect();
+        const x = (e.clientX - rect.left - rect.width / 2) * 0.22;
+        const y = (e.clientY - rect.top - rect.height / 2) * 0.22;
+        const cappedX = Math.max(-10, Math.min(10, x));
+        const cappedY = Math.max(-7, Math.min(7, y));
+        btn.style.transform = "translate(" + cappedX + "px," + cappedY + "px)";
+      });
+      btn.addEventListener("mouseleave", function () {
+        btn.style.transform = "";
+      });
+    });
+  }
+
   /* ---------- Contact placeholders ---------- */
   document.querySelectorAll("[data-placeholder]").forEach(function (link) {
     const key = link.getAttribute("data-placeholder");
