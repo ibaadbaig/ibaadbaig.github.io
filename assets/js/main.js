@@ -10,6 +10,35 @@ const SITE_CONFIG = {
 (function () {
   "use strict";
 
+  /* ---------- Theme switch ---------- */
+  const themeToggle = document.getElementById("themeToggle");
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  function applyTheme(theme, save) {
+    const dark = theme === "dark";
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-pressed", String(dark));
+      themeToggle.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+      themeToggle.title = dark ? "Switch to light theme" : "Switch to dark theme";
+    }
+    document.querySelectorAll(".wordmark-logo").forEach(function (logo) {
+      logo.src = logo.src.replace(/logo-mark(-white)?\.svg/, dark ? "logo-mark-white.svg" : "logo-mark.svg");
+    });
+    if (themeMeta) themeMeta.setAttribute("content", dark ? "#0A0A0A" : "#000000");
+    if (save) {
+      try { localStorage.setItem("ibaad-theme", dark ? "dark" : "light"); } catch (e) {}
+    }
+  }
+  applyTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light", false);
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+      applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
+    });
+  }
+  window.addEventListener("storage", function (e) {
+    if (e.key === "ibaad-theme") applyTheme(e.newValue === "dark" ? "dark" : "light", false);
+  });
+
   /* ---------- Contact placeholders ---------- */
   document.querySelectorAll("[data-placeholder]").forEach(function (link) {
     const key = link.getAttribute("data-placeholder");
@@ -60,8 +89,9 @@ const SITE_CONFIG = {
   let currentPage = window.location.pathname.split("/").pop() || "";
   currentPage = currentPage.replace(/\.html$/, "");
   if (currentPage === "index") currentPage = "";
+  if (window.location.pathname.indexOf("/projects/") !== -1) currentPage = "work";
   nav.querySelectorAll(".nav-link").forEach(function (link) {
-    let href = (link.getAttribute("href") || "").replace(/\.html$/, "");
+    let href = (link.getAttribute("href") || "").replace(/^\.\//, "").replace(/^\.\.\//, "").replace(/\.html$/, "");
     if (href === "./" || href === "index") href = "";
     link.classList.toggle("is-active", href === currentPage);
   });
@@ -117,9 +147,11 @@ const SITE_CONFIG = {
   const lbCount = document.createElement("p");
   lbCount.className = "lightbox-count";
   lbCount.setAttribute("aria-live", "polite");
-  lightbox.appendChild(lbPrev);
-  lightbox.appendChild(lbNext);
-  lightbox.appendChild(lbCount);
+  if (lightbox) {
+    lightbox.appendChild(lbPrev);
+    lightbox.appendChild(lbNext);
+    lightbox.appendChild(lbCount);
+  }
 
   function showLightboxItem() {
     const button = lbItems[lbIndex];
@@ -168,19 +200,19 @@ const SITE_CONFIG = {
   document.querySelectorAll("[data-lightbox]").forEach(function (button) {
     button.addEventListener("click", function () { openLightbox(button); });
   });
-  lbClose.addEventListener("click", closeLightbox);
+  if (lbClose) lbClose.addEventListener("click", closeLightbox);
   lbPrev.addEventListener("click", function () { stepLightbox(-1); });
   lbNext.addEventListener("click", function () { stepLightbox(1); });
-  lightbox.addEventListener("click", function (e) { if (e.target === lightbox) closeLightbox(); });
+  if (lightbox) lightbox.addEventListener("click", function (e) { if (e.target === lightbox) closeLightbox(); });
   document.addEventListener("keydown", function (e) {
-    if (lightbox.hidden) return;
+    if (!lightbox || lightbox.hidden) return;
     if (e.key === "Escape") closeLightbox();
     if (e.key === "ArrowLeft") stepLightbox(-1);
     if (e.key === "ArrowRight") stepLightbox(1);
   });
   let touchX = null;
-  lightbox.addEventListener("touchstart", function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
-  lightbox.addEventListener("touchend", function (e) {
+  if (lightbox) lightbox.addEventListener("touchstart", function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
+  if (lightbox) lightbox.addEventListener("touchend", function (e) {
     if (touchX === null) return;
     const dx = e.changedTouches[0].clientX - touchX;
     if (Math.abs(dx) > 48) stepLightbox(dx < 0 ? 1 : -1);
