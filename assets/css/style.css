@@ -698,15 +698,18 @@ html[data-theme="dark"] .ebook-body .ebook-kicker{color:var(--red)}
 .note-word.note-ebooks::after{left:calc(100% - 20px);top:calc(100% + 18px);max-width:none;white-space:nowrap;font-size:clamp(1.6rem,2.3vw,2rem)}
 @media (max-width:760px){
   .note-word::after{
-    position:fixed;left:16px;right:16px;top:auto;bottom:16px;width:auto;max-width:none;
-    padding:10px 16px 12px;border:1px solid var(--line);border-radius:16px;background:var(--paper);
-    box-shadow:0 18px 38px rgba(0,0,0,.22);font-size:1.75rem;text-align:center;white-space:normal;
-    transform:translateY(12px) rotate(-1deg);transform-origin:center bottom;
+    position:absolute;left:auto;right:0;top:calc(100% + 10px);bottom:auto;
+    width:min(78vw,300px);max-width:min(78vw,300px);padding:2px 4px;
+    border:none;border-radius:0;background:transparent;box-shadow:none;
+    font-size:1.65rem;text-align:right;white-space:normal;
+    transform:translateY(6px) rotate(-3deg);transform-origin:right top;
   }
-  .note-word.note-home::after,.note-word.note-about::after,.note-word.note-below::after,.note-word.note-ebooks::after{left:16px;top:auto;white-space:normal}
-  html[data-theme="dark"] .note-word::after{background:#171717;border-color:#333}
+  .note-word.note-home::after,.note-word.note-about::after,.note-word.note-below::after,.note-word.note-ebooks::after{
+    left:auto;right:0;top:calc(100% + 10px);max-width:min(78vw,300px);white-space:normal;font-size:1.65rem;
+  }
+  .note-word.note-about::after{left:0;right:auto;text-align:left;transform-origin:left top}
   .note-word:hover::after,.note-word:focus-visible::after,.note-word.is-note-open::after{
-    transform:translateY(0) rotate(-1deg);
+    transform:translateY(0) rotate(-3deg);
   }
 }
 @media (prefers-reduced-motion:reduce){
