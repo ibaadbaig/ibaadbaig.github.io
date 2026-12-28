@@ -33,6 +33,12 @@ const SITE_CONFIG = {
   if (themeToggle) {
     themeToggle.addEventListener("click", function () {
       applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
+      themeToggle.classList.remove("is-spinning");
+      void themeToggle.offsetWidth;
+      themeToggle.classList.add("is-spinning");
+    });
+    themeToggle.addEventListener("animationend", function () {
+      themeToggle.classList.remove("is-spinning");
     });
   }
   window.addEventListener("storage", function (e) {
@@ -94,6 +100,19 @@ const SITE_CONFIG = {
       });
       btn.addEventListener("mouseleave", function () {
         btn.style.transform = "";
+      });
+    });
+
+    /* ---------- Project card tilt (subtle, desktop only) ---------- */
+    document.querySelectorAll(".project-media").forEach(function (card) {
+      card.addEventListener("mousemove", function (e) {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = "rotateY(" + (x * 6) + "deg) rotateX(" + (-y * 6) + "deg) scale(1.015)";
+      });
+      card.addEventListener("mouseleave", function () {
+        card.style.transform = "";
       });
     });
   }

@@ -722,3 +722,28 @@ html[data-theme="dark"] .ebook-body .ebook-kicker{color:var(--red)}
 @media (prefers-reduced-motion:reduce){
   .burst-dot{display:none}
 }
+
+/* Creative effects: project tilt and shine, red scrollbar, animated theme toggle */
+.project{perspective:900px}
+.project-media{transition:transform .25s ease;transform-style:preserve-3d;will-change:transform}
+.project-media::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 62%);
+  transform:translateX(-120%);transition:transform .7s ease;
+}
+.project-media:hover::before,.project-media:focus-visible::before{transform:translateX(120%)}
+.project-media::after{z-index:2}
+.project-arrow{z-index:2}
+html{scrollbar-width:thin;scrollbar-color:var(--red) var(--paper)}
+html[data-theme="dark"]{scrollbar-color:var(--red) #171717}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--paper)}
+html[data-theme="dark"] ::-webkit-scrollbar-track{background:#171717}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:99px;border:2px solid var(--paper)}
+html[data-theme="dark"] ::-webkit-scrollbar-thumb{border-color:#171717}
+.theme-toggle.is-spinning .theme-icon{animation:theme-toggle-spin .5s cubic-bezier(.22,1,.36,1)}
+@keyframes theme-toggle-spin{to{transform:rotate(360deg) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){
+  .project-media,.project-media::before{transition:none}
+  .theme-toggle.is-spinning .theme-icon{animation:none}
+}
