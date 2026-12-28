@@ -765,6 +765,9 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{border-color:#171717}
   78%{stroke:var(--red)}
   100%{stroke-dashoffset:0;stroke:#3a3a3a}
 }
+@media (max-width:620px){
+  .footer-giant-svg{width:152%;max-width:none;margin-left:-26%}
+}
 @media (prefers-reduced-motion:reduce){
   .footer-giant-svg text{stroke-dashoffset:0}
   .footer-giant-svg.is-drawing text{animation:none}
