@@ -121,35 +121,53 @@ const SITE_CONFIG = {
   const footerGiant = document.querySelector(".footer-giant");
   if (footerGiant) {
     const svgNS = "http://www.w3.org/2000/svg";
-    const svg = document.createElementNS(svgNS, "svg");
-    const text = document.createElementNS(svgNS, "text");
-    svg.setAttribute("class", "footer-giant-svg");
-    svg.setAttribute("viewBox", "0 0 1000 148");
-    svg.setAttribute("aria-hidden", "true");
-    svg.setAttribute("focusable", "false");
-    text.setAttribute("x", "500");
-    text.setAttribute("y", "118");
-    text.setAttribute("text-anchor", "middle");
-    text.setAttribute("textLength", "972");
-    text.setAttribute("lengthAdjust", "spacingAndGlyphs");
-    text.textContent = footerGiant.textContent.trim();
-    svg.appendChild(text);
-    footerGiant.replaceWith(svg);
+    const nameParts = footerGiant.textContent.trim().split(/\s+/);
+    const makeOutline = function (className, viewBox, lines) {
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("class", className);
+      svg.setAttribute("viewBox", viewBox);
+      svg.setAttribute("aria-hidden", "true");
+      svg.setAttribute("focusable", "false");
+      lines.forEach(function (line) {
+        const text = document.createElementNS(svgNS, "text");
+        text.setAttribute("x", "500");
+        text.setAttribute("y", line.y);
+        text.setAttribute("text-anchor", "middle");
+        if (line.textLength) {
+          text.setAttribute("textLength", line.textLength);
+          text.setAttribute("lengthAdjust", "spacingAndGlyphs");
+        }
+        text.textContent = line.text;
+        svg.appendChild(text);
+      });
+      return svg;
+    };
+    const desktopSvg = makeOutline("footer-giant-svg footer-giant-desktop", "0 0 1000 148", [
+      { text: nameParts.join(" "), y: "118", textLength: "972" }
+    ]);
+    const mobileSvg = makeOutline("footer-giant-svg footer-giant-mobile", "0 0 1000 390", [
+      { text: nameParts[0], y: "152" },
+      { text: nameParts.slice(1).join(" "), y: "332" }
+    ]);
+    const outlineWrap = document.createElement("div");
+    outlineWrap.className = "footer-giant-wrap";
+    outlineWrap.appendChild(desktopSvg);
+    outlineWrap.appendChild(mobileSvg);
+    footerGiant.replaceWith(outlineWrap);
+    const outlineSvgs = [desktopSvg, mobileSvg];
     if ("IntersectionObserver" in window && !reduceMotion.matches) {
       const outlineObserver = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
+          outlineSvgs.forEach(function (svg) { svg.classList.remove("is-drawing"); });
           if (entry.isIntersecting) {
-            svg.classList.remove("is-drawing");
-            void svg.getBoundingClientRect();
-            svg.classList.add("is-drawing");
-          } else {
-            svg.classList.remove("is-drawing");
+            void outlineWrap.getBoundingClientRect();
+            outlineSvgs.forEach(function (svg) { svg.classList.add("is-drawing"); });
           }
         });
       }, { threshold: 0.35 });
-      outlineObserver.observe(svg);
+      outlineObserver.observe(outlineWrap);
     } else {
-      svg.classList.add("is-drawing");
+      outlineSvgs.forEach(function (svg) { svg.classList.add("is-drawing"); });
     }
   }
 

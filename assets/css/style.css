@@ -765,8 +765,11 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{border-color:#171717}
   78%{stroke:var(--red)}
   100%{stroke-dashoffset:0;stroke:#3a3a3a}
 }
+.footer-giant-mobile{display:none}
+.footer-giant-mobile text{font-size:170px;letter-spacing:-6px}
 @media (max-width:620px){
-  .footer-giant-svg{width:152%;max-width:none;margin-left:-26%}
+  .footer-giant-desktop{display:none}
+  .footer-giant-mobile{display:block;width:100%;margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){
   .footer-giant-svg text{stroke-dashoffset:0}
