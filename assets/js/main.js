@@ -117,6 +117,42 @@ const SITE_CONFIG = {
     });
   }
 
+  /* ---------- Footer outline name drawing itself ---------- */
+  const footerGiant = document.querySelector(".footer-giant");
+  if (footerGiant) {
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+    const text = document.createElementNS(svgNS, "text");
+    svg.setAttribute("class", "footer-giant-svg");
+    svg.setAttribute("viewBox", "0 0 1000 148");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    text.setAttribute("x", "500");
+    text.setAttribute("y", "118");
+    text.setAttribute("text-anchor", "middle");
+    text.setAttribute("textLength", "972");
+    text.setAttribute("lengthAdjust", "spacingAndGlyphs");
+    text.textContent = footerGiant.textContent.trim();
+    svg.appendChild(text);
+    footerGiant.replaceWith(svg);
+    if ("IntersectionObserver" in window && !reduceMotion.matches) {
+      const outlineObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            svg.classList.remove("is-drawing");
+            void svg.getBoundingClientRect();
+            svg.classList.add("is-drawing");
+          } else {
+            svg.classList.remove("is-drawing");
+          }
+        });
+      }, { threshold: 0.35 });
+      outlineObserver.observe(svg);
+    } else {
+      svg.classList.add("is-drawing");
+    }
+  }
+
   /* ---------- Contact placeholders ---------- */
   document.querySelectorAll("[data-placeholder]").forEach(function (link) {
     const key = link.getAttribute("data-placeholder");

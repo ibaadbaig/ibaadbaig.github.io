@@ -747,3 +747,21 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{border-color:#171717}
   .project-media,.project-media::before{transition:none}
   .theme-toggle.is-spinning .theme-icon{animation:none}
 }
+
+/* Footer outline name drawing itself */
+.footer-giant-svg{display:block;width:100%;height:auto;transform:translateY(18px);user-select:none}
+.footer-giant-svg text{
+  font-family:"Inter",Helvetica,Arial,sans-serif;font-size:132px;font-weight:900;letter-spacing:-4px;
+  fill:transparent;stroke:#3a3a3a;stroke-width:1.5;
+  stroke-dasharray:620;stroke-dashoffset:620;
+}
+.footer-giant-svg.is-drawing text{animation:footer-outline-draw 2.6s ease forwards}
+@keyframes footer-outline-draw{
+  0%{stroke-dashoffset:620;stroke:var(--red)}
+  78%{stroke:var(--red)}
+  100%{stroke-dashoffset:0;stroke:#3a3a3a}
+}
+@media (prefers-reduced-motion:reduce){
+  .footer-giant-svg text{stroke-dashoffset:0}
+  .footer-giant-svg.is-drawing text{animation:none}
+}
