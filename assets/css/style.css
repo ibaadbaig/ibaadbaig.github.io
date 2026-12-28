@@ -696,21 +696,17 @@ html[data-theme="dark"] .ebook-body .ebook-kicker{color:var(--red)}
   font-size:clamp(1.55rem,2.2vw,2rem);transform-origin:left top;
 }
 .note-word.note-ebooks::after{left:calc(100% - 20px);top:calc(100% + 18px);max-width:none;white-space:nowrap;font-size:clamp(1.6rem,2.3vw,2rem)}
+.mobile-heading-note{display:none}
 @media (max-width:760px){
-  .note-word::after{
-    position:absolute;left:auto;right:0;top:calc(100% + 10px);bottom:auto;
-    width:min(78vw,300px);max-width:min(78vw,300px);padding:2px 4px;
-    border:none;border-radius:0;background:transparent;box-shadow:none;
-    font-size:1.65rem;text-align:right;white-space:normal;
-    transform:translateY(6px) rotate(-3deg);transform-origin:right top;
+  .note-word::after{display:none}
+  .mobile-heading-note{
+    display:block;max-height:0;opacity:0;overflow:hidden;margin:0;
+    color:var(--red);font-family:"Caveat","Instrument Serif",Georgia,serif;
+    font-size:1.85rem;font-weight:700;line-height:1.05;letter-spacing:0;
+    transform:translateY(-6px) rotate(-2deg);transform-origin:left center;
+    transition:max-height .35s var(--ease),opacity .3s var(--ease),margin .35s var(--ease),transform .35s var(--ease);
   }
-  .note-word.note-home::after,.note-word.note-about::after,.note-word.note-below::after,.note-word.note-ebooks::after{
-    left:auto;right:0;top:calc(100% + 10px);max-width:min(78vw,300px);white-space:normal;font-size:1.65rem;
-  }
-  .note-word.note-about::after{left:0;right:auto;text-align:left;transform-origin:left top}
-  .note-word:hover::after,.note-word:focus-visible::after,.note-word.is-note-open::after{
-    transform:translateY(0) rotate(-3deg);
-  }
+  .mobile-heading-note.is-open{max-height:96px;opacity:1;margin:16px 0 6px;transform:translateY(0) rotate(-2deg)}
 }
 @media (prefers-reduced-motion:reduce){
   .note-word::before,.note-word::after{transition:none}

@@ -47,21 +47,37 @@ const SITE_CONFIG = {
 
   /* ---------- Handwritten heading note (tap support) ---------- */
   const noteWords = document.querySelectorAll(".note-word");
+  const mobileNotes = [];
+  noteWords.forEach(function (word) {
+    const heading = word.closest("h1, h2");
+    if (heading) {
+      const mobileNote = document.createElement("p");
+      mobileNote.className = "mobile-heading-note";
+      mobileNote.textContent = word.getAttribute("data-note") || "";
+      mobileNote.setAttribute("aria-hidden", "true");
+      heading.insertAdjacentElement("afterend", mobileNote);
+      word._mobileNote = mobileNote;
+      mobileNotes.push(mobileNote);
+    }
+  });
+  const closeNotes = function () {
+    noteWords.forEach(function (word) { word.classList.remove("is-note-open"); });
+    mobileNotes.forEach(function (note) { note.classList.remove("is-open"); });
+  };
   noteWords.forEach(function (word) {
     word.addEventListener("click", function (e) {
       e.stopPropagation();
       const wasOpen = word.classList.contains("is-note-open");
-      noteWords.forEach(function (other) { other.classList.remove("is-note-open"); });
-      if (!wasOpen) word.classList.add("is-note-open");
+      closeNotes();
+      if (!wasOpen) {
+        word.classList.add("is-note-open");
+        if (word._mobileNote) word._mobileNote.classList.add("is-open");
+      }
     });
   });
-  document.addEventListener("click", function () {
-    noteWords.forEach(function (word) { word.classList.remove("is-note-open"); });
-  });
+  document.addEventListener("click", closeNotes);
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") {
-      noteWords.forEach(function (word) { word.classList.remove("is-note-open"); });
-    }
+    if (e.key === "Escape") closeNotes();
   });
 
   /* ---------- Click burst: red dot confetti ---------- */
