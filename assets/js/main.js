@@ -145,6 +145,7 @@ const SITE_CONFIG = {
     const desktopSvg = makeOutline("footer-giant-svg footer-giant-desktop", "0 0 1000 148", [
       { text: nameParts.join(" "), y: "118", textLength: "972" }
     ]);
+    desktopSvg.setAttribute("preserveAspectRatio", "none");
     const mobileSvg = makeOutline("footer-giant-svg footer-giant-mobile", "0 0 1000 390", [
       { text: nameParts[0], y: "152" },
       { text: nameParts.slice(1).join(" "), y: "332" }

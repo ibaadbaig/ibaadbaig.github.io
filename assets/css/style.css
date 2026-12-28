@@ -768,8 +768,8 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{border-color:#171717}
 .footer-giant-mobile{display:none}
 .footer-giant-mobile text{font-size:170px;letter-spacing:-6px}
 @media (max-width:620px){
-  .footer-giant-desktop{display:none}
-  .footer-giant-mobile{display:block;width:100%;margin-left:0}
+  .footer-giant-desktop{display:block;width:100%;height:88px;margin-left:0;transform:translateY(8px)}
+  .footer-giant-mobile{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   .footer-giant-svg text{stroke-dashoffset:0}
