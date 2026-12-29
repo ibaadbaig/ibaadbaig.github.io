@@ -782,3 +782,37 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{border-color:#171717}
   .footer-giant-svg text{stroke-dashoffset:0}
   .footer-giant-svg.is-drawing text{animation:none}
 }
+
+/* From Uiverse.io by srinivasaiml - https://uiverse.io/srinivasaiml/cowardly-bobcat-34
+   MIT License, Copyright (c) srinivasaiml (Srinivas ) */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:10px}
+.svc-card{perspective:1000px}
+.svc-inner{height:100%;min-height:520px;background:#141414;border-radius:20px;position:relative;overflow:hidden;transition:transform .6s cubic-bezier(.23,1,.32,1),box-shadow .6s cubic-bezier(.23,1,.32,1);box-shadow:0 12px 24px rgba(0,0,0,.5);border:1px solid #2b2b2b;transform-style:preserve-3d;color:#F5F5F2}
+.svc-inner:hover{transform:rotateY(7deg) rotateX(7deg) translateZ(10px);box-shadow:0 30px 60px rgba(0,0,0,.7)}
+.svc-liquid{position:absolute;top:-80px;left:0;width:340px;height:220px;background:var(--red);border-radius:50%;transform:translateZ(-80px);filter:blur(80px);transition:transform .7s cubic-bezier(.36,0,.66,-.56),opacity .3s ease-in-out;opacity:0;pointer-events:none}
+.svc-inner:hover .svc-liquid{transform:translateZ(-50px) translateY(30px) translateX(-20px) rotate(-20deg) scale(1.2);opacity:.5}
+.svc-shine{position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.045) 45%,rgba(255,255,255,.13) 50%,rgba(255,255,255,.045) 55%,transparent 65%);opacity:0;transition:opacity .6s ease;z-index:3;pointer-events:none;filter:blur(6px)}
+.svc-inner:hover .svc-shine{opacity:1;animation:svc-shine-effect 3.6s ease-in-out infinite}
+@keyframes svc-shine-effect{0%{transform:translateX(-55%)}55%{transform:translateX(55%)}100%{transform:translateX(55%)}}
+.svc-glow{position:absolute;inset:-15px;background:radial-gradient(circle at 50% 0%,rgba(201,5,0,.35) 0%,rgba(201,5,0,0) 60%);opacity:0;transition:opacity .6s ease-in-out;pointer-events:none}
+.svc-inner:hover .svc-glow{opacity:1}
+.svc-content{padding:22px;height:100%;display:flex;flex-direction:column;gap:14px;position:relative;z-index:2}
+.svc-badge{position:absolute;top:15px;right:15px;background:var(--red);color:#fff;padding:4px 11px;border-radius:999px;font-size:.68rem;font-weight:800;letter-spacing:.08em;transform:scale(.7);opacity:0;transition:all .5s ease .2s;z-index:4}
+.svc-inner:hover .svc-badge{transform:scale(1);opacity:1}
+.svc-img{width:100%;height:200px;flex:0 0 200px;border-radius:15px;overflow:hidden;transition:transform .6s cubic-bezier(.23,1,.32,1);box-shadow:0 8px 12px rgba(0,0,0,.4);background:#0A0A0A}
+.svc-img img{width:100%;height:200px;object-fit:cover;object-position:center;display:block}
+.svc-inner:hover .svc-img{transform:translateY(-8px) scale(1.03)}
+.svc-title{font-size:1.45rem;margin:0;font-weight:850;letter-spacing:-.02em;line-height:1.15;transition:color .4s ease-in-out,transform .4s ease-in-out}
+.svc-inner:hover .svc-title{color:#ff4b45;transform:translateX(3px)}
+.svc-desc{font-size:.95rem;margin:0;color:#B8B8B3;line-height:1.55;transition:color .4s ease-in-out,transform .4s ease-in-out}
+.svc-inner:hover .svc-desc{color:#F5F5F2;transform:translateX(3px)}
+.svc-tags{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0;padding:0}
+.svc-tags li{font-size:.72rem;font-weight:700;border:1px solid #3a3a3a;color:#D6D6D0;border-radius:999px;padding:5px 10px}
+.svc-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px}
+.svc-no{font-weight:900;font-size:1.05rem;transition:color .4s ease-in-out,transform .4s ease-in-out}
+.svc-inner:hover .svc-no{color:#ff4b45;transform:translateX(3px)}
+.svc-btn{width:34px;height:34px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.25rem;font-weight:700;transition:transform .4s ease-in-out,box-shadow .4s ease-in-out;transform:scale(.85)}
+.svc-inner:hover .svc-btn{transform:scale(1);box-shadow:0 0 0 5px rgba(201,5,0,.35)}
+@media (max-width:1020px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.svc-grid{grid-template-columns:1fr}.svc-inner{min-height:0}.svc-inner:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.svc-inner,.svc-shine,.svc-liquid{transition:none;animation:none}.svc-inner:hover{transform:none}}
