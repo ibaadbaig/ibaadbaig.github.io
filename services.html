@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261229-sliderundo">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261229-serviceform">
   <script>document.documentElement.classList.add("js");try{if(localStorage.getItem("ibaad-theme")==="dark"){document.documentElement.dataset.theme="dark";}}catch(e){}</script>
 </head>
 <body class="subpage">
@@ -152,6 +152,32 @@
     </nav>
   </main>
 
+    <div class="svc-form-overlay" id="svcFormOverlay" hidden>
+      <div class="svc-form-backdrop" data-svc-close></div>
+      <div class="svc-form-modal" role="dialog" aria-modal="true" aria-labelledby="svcFormTitle">
+        <p class="svc-form-kicker">START A PROJECT</p>
+        <h3 id="svcFormTitle">Service</h3>
+        <p class="svc-form-sub">Share a few basic details and I will reply within 24 hours.</p>
+        <form id="svcForm" novalidate>
+          <label for="svcName">Your name</label>
+          <input id="svcName" name="name" type="text" placeholder="Ibaad Baig" autocomplete="name" required>
+          <label for="svcContact">Email or WhatsApp number</label>
+          <input id="svcContact" name="contact" type="text" placeholder="you@gmail.com" autocomplete="email" required>
+          <label for="svcBudget">Your budget (optional)</label>
+          <div class="svc-budget-row">
+            <input id="svcBudget" name="budget" type="text" inputmode="decimal" placeholder="e.g. 15000">
+            <input id="svcCurrency" name="currency" type="text" placeholder="PKR" aria-label="Currency">
+          </div>
+          <label for="svcDetails">Tell me about your project</label>
+          <textarea id="svcDetails" name="details" rows="3" placeholder="What do you need, and is there any reference you like?" required></textarea>
+          <div class="svc-form-actions">
+            <button type="button" class="svc-form-cancel" data-svc-close>Cancel</button>
+            <button type="submit" class="svc-form-send" id="svcSend">Send Request <span aria-hidden="true">&#8594;</span></button>
+          </div>
+          <p class="svc-form-note" id="svcFormNote" role="status" aria-live="polite">Your details will be sent straight to my inbox.</p>
+        </form>
+      </div>
+    </div>
   <!-- ================= FOOTER ================= -->
   <footer class="site-footer">
     <div class="container">
@@ -195,6 +221,6 @@
     </figure>
   </div>
 
-  <script src="assets/js/main.js?v=20261229-sliderundo"></script>
+  <script src="assets/js/main.js?v=20261229-serviceform"></script>
 </body>
 </html>

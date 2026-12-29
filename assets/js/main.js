@@ -480,3 +480,88 @@ document.querySelectorAll(".back-top").forEach(function (link) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 });
+
+/* ---------- Service enquiry form ---------- */
+(function () {
+  "use strict";
+  var overlay = document.getElementById("svcFormOverlay");
+  if (!overlay) return;
+  var title = document.getElementById("svcFormTitle");
+  var form = document.getElementById("svcForm");
+  var note = document.getElementById("svcFormNote");
+  var send = document.getElementById("svcSend");
+  var service = "";
+  function open(name) {
+    service = name;
+    title.textContent = name;
+    note.textContent = "Your details will be sent straight to my inbox.";
+    note.className = "svc-form-note";
+    overlay.hidden = false;
+    document.body.style.overflow = "hidden";
+    setTimeout(function () { document.getElementById("svcName").focus(); }, 60);
+  }
+  function close() {
+    overlay.hidden = true;
+    document.body.style.overflow = "";
+  }
+  document.querySelectorAll(".svc-card").forEach(function (card) {
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("role", "button");
+    var name = card.querySelector(".svc-title").textContent.trim();
+    card.setAttribute("aria-label", "Start a project: " + name);
+    card.addEventListener("click", function () { open(name); });
+    card.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(name); }
+    });
+  });
+  overlay.querySelectorAll("[data-svc-close]").forEach(function (el) {
+    el.addEventListener("click", close);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !overlay.hidden) close();
+  });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = document.getElementById("svcName").value.trim();
+    var contact = document.getElementById("svcContact").value.trim();
+    var budget = document.getElementById("svcBudget").value.trim();
+    var currency = document.getElementById("svcCurrency").value.trim();
+    var details = document.getElementById("svcDetails").value.trim();
+    if (!name || !contact || !details) {
+      note.textContent = "Please fill your name, contact and project details.";
+      note.className = "svc-form-note is-error";
+      return;
+    }
+    send.disabled = true;
+    send.textContent = "Sending...";
+    note.textContent = "Sending your request...";
+    note.className = "svc-form-note";
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        access_key: "61c01003-b74b-4b0a-be86-85fc4888c72a",
+        subject: "Service enquiry: " + service + " from " + name,
+        from_name: name,
+        service: service,
+        name: name,
+        contact: contact,
+        budget: budget ? budget + (currency ? " " + currency : "") : "Not specified",
+        message: details
+      })
+    }).then(function (r) { return r.json(); }).then(function (data) {
+      if (data.success) {
+        note.textContent = "Request sent. I will reply within 24 hours.";
+        note.className = "svc-form-note is-success";
+        form.reset();
+        setTimeout(close, 1600);
+      } else { throw new Error("send failed"); }
+    }).catch(function () {
+      note.textContent = "Could not send. Please WhatsApp me instead: +92 326 5491606";
+      note.className = "svc-form-note is-error";
+    }).finally(function () {
+      send.disabled = false;
+      send.innerHTML = 'Send Request <span aria-hidden="true">&#8594;</span>';
+    });
+  });
+})();

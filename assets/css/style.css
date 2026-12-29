@@ -816,3 +816,25 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{border-color:#171717}
 @media (max-width:1020px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.svc-grid{grid-template-columns:1fr}.svc-inner{min-height:0}.svc-inner:hover{transform:none}}
 @media (prefers-reduced-motion:reduce){.svc-inner,.svc-shine,.svc-liquid{transition:none;animation:none}.svc-inner:hover{transform:none}}
+
+/* ---------- Service enquiry form ---------- */
+.svc-card{cursor:pointer}
+.svc-form-overlay{position:fixed;inset:0;z-index:1500;display:flex;align-items:center;justify-content:center;padding:18px}
+.svc-form-overlay[hidden]{display:none}
+.svc-form-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(5px)}
+.svc-form-modal{position:relative;background:#141414;border:1px solid #333;border-radius:20px;padding:26px;width:100%;max-width:440px;max-height:calc(100vh - 36px);overflow:auto;color:#F5F5F2;animation:svc-form-pop .35s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 30px 70px rgba(0,0,0,.55)}
+@keyframes svc-form-pop{from{transform:translateY(22px) scale(.96);opacity:0}}
+.svc-form-kicker{color:var(--red);font-weight:900;letter-spacing:.15em;font-size:.7rem;margin:0}
+.svc-form-modal h3{margin:8px 0 4px;font-size:1.5rem;letter-spacing:-.02em;line-height:1.15}
+.svc-form-sub{color:#B8B8B3;font-size:.88rem;margin:0 0 8px}
+.svc-form-modal label{display:block;font-size:.75rem;font-weight:800;margin:14px 0 6px;color:#D6D6D0}
+.svc-form-modal input,.svc-form-modal textarea{width:100%;background:#0A0A0A;border:1.5px solid #333;border-radius:12px;color:#F5F5F2;padding:11px 13px;font-size:.95rem;outline:none;font-family:inherit}
+.svc-form-modal input:focus,.svc-form-modal textarea:focus{border-color:var(--red)}
+.svc-budget-row{display:grid;grid-template-columns:1fr 110px;gap:10px}
+.svc-form-actions{display:flex;gap:10px;margin-top:20px}
+.svc-form-send{flex:1;background:var(--red);color:#fff;border:0;border-radius:12px;padding:13px;font-weight:900;font-size:.95rem;cursor:pointer;font-family:inherit}
+.svc-form-send:disabled{opacity:.6;cursor:wait}
+.svc-form-cancel{background:transparent;color:#B8B8B3;border:1.5px solid #3a3a3a;border-radius:12px;padding:13px 18px;font-weight:800;cursor:pointer;font-family:inherit}
+.svc-form-note{text-align:center;font-size:.78rem;color:#9a9a94;margin:12px 0 0}
+.svc-form-note.is-error{color:#ff6b66}
+.svc-form-note.is-success{color:#7ee2a0}
