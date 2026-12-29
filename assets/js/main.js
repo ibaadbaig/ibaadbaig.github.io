@@ -30,128 +30,15 @@ const SITE_CONFIG = {
     }
   }
   applyTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light", false);
-  /* Theme compare slider: drag to reveal the other theme with a soft
-     jelly bend, colored text glitch and particles at the edge. */
-  let themeSliderOpen = false;
-  function openThemeSlider() {
-    if (themeSliderOpen) return;
-    themeSliderOpen = true;
-    const current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
-    const opposite = current === "dark" ? "light" : "dark";
-    const overlay = document.createElement("div");
-    overlay.className = "theme-slider";
-    overlay.setAttribute("role", "dialog");
-    overlay.setAttribute("aria-label", "Drag to switch theme");
-    overlay.innerHTML =
-      '<iframe class="theme-slider-frame" title="Theme preview" aria-hidden="true" tabindex="-1"></iframe>' +
-      '<iframe class="theme-slider-glitch" title="" aria-hidden="true" tabindex="-1"></iframe>' +
-      '<svg width="0" height="0" style="position:absolute"><defs><clipPath id="themeBendClip" clipPathUnits="userSpaceOnUse"><path id="themeBendPath"/></clipPath></defs></svg>' +
-      '<div class="theme-slider-handle" aria-hidden="true">&#8596;</div>' +
-      '<p class="theme-slider-hint">Drag to switch theme &middot; Esc to cancel</p>';
-    document.body.appendChild(overlay);
-    document.body.classList.add("theme-slider-lock");
-    const frame = overlay.querySelector(".theme-slider-frame");
-    const glitch = overlay.querySelector(".theme-slider-glitch");
-    const handle = overlay.querySelector(".theme-slider-handle");
-    const bendPath = overlay.querySelector("#themeBendPath");
-    frame.style.clipPath = "url(#themeBendClip)";
-    [frame, glitch].forEach(function (f) {
-      f.src = window.location.href;
-      f.addEventListener("load", function () {
-        try {
-          const doc = f.contentDocument;
-          doc.documentElement.dataset.theme = opposite;
-          const st = doc.createElement("style");
-          st.textContent = "*{animation:none!important;transition:none!important}.reveal{opacity:1!important;transform:none!important}::-webkit-scrollbar{display:none}html{scrollbar-width:none}";
-          doc.head.appendChild(st);
-          doc.querySelectorAll(".wordmark-logo").forEach(function (logo) {
-            logo.src = logo.src.replace(/logo-mark(-white)?\.svg/, opposite === "dark" ? "logo-mark-white.svg" : "logo-mark.svg");
-          });
-          f.contentWindow.scrollTo(0, window.scrollY);
-        } catch (e) {}
-      });
-    });
-    let target = 72, pos = 100, vel = 0, bend = 0, bendVel = 0;
-    let dragging = false, moved = 0, startX = 0, lastDot = 0, closing = false, raf = 0;
-    function spawnDots(x, n) {
-      for (let i = 0; i < n; i++) {
-        const d = document.createElement("span");
-        d.className = "theme-slider-dot";
-        const s = 3 + Math.random() * 5;
-        d.style.width = s + "px"; d.style.height = s + "px";
-        d.style.background = ["#C90500", "#00c8e0", "#F5F5F2", "#ff4b45"][Math.floor(Math.random() * 4)];
-        d.style.left = x + "px";
-        d.style.top = (30 + Math.random() * (window.innerHeight - 60)) + "px";
-        overlay.appendChild(d);
-        d.animate([
-          { transform: "translate(0,0) scale(1)", opacity: 0.95 },
-          { transform: "translate(" + ((Math.random() - 0.5) * 130) + "px," + ((Math.random() - 0.5) * 95) + "px) scale(0)", opacity: 0 }
-        ], { duration: 750, easing: "cubic-bezier(.2,.8,.2,1)" }).onfinish = function () { d.remove(); };
-      }
-    }
-    function close(switchTheme) {
-      if (closing) return;
-      closing = true;
-      target = switchTheme ? 0 : 100;
-      setTimeout(function () {
-        cancelAnimationFrame(raf);
-        overlay.remove();
-        document.body.classList.remove("theme-slider-lock");
-        themeSliderOpen = false;
-        if (switchTheme) applyTheme(opposite, true);
-      }, 620);
-    }
-    function loop() {
-      vel += (target - pos) * (dragging ? 0.15 : 0.075);
-      vel *= dragging ? 0.76 : 0.82;
-      pos += vel;
-      const bendTarget = Math.max(-18, Math.min(18, vel * 3.6));
-      bendVel += (bendTarget - bend) * 0.11;
-      bendVel *= 0.76;
-      bend += bendVel;
-      const W = window.innerWidth, H = window.innerHeight, x = pos / 100 * W;
-      bendPath.setAttribute("d", "M " + x + " 0 Q " + (x + bend) + " " + (H / 2) + " " + x + " " + H + " L " + W + " " + H + " L " + W + " 0 Z");
-      const strength = Math.min(1, Math.abs(vel) / 2.1);
-      glitch.style.opacity = strength > 0.05 ? "0.85" : "0";
-      const band = 3 * strength + 0.6;
-      glitch.style.clipPath = "inset(0 " + Math.max(0, 100 - pos - band) + "% 0 " + Math.max(0, pos - band) + "%)";
-      const gx = (2 + Math.random() * 5 * strength) * (Math.random() < 0.5 ? -1 : 1);
-      glitch.style.filter = "drop-shadow(" + gx + "px 0 rgba(255,0,60,.8)) drop-shadow(" + (-gx) + "px 0 rgba(0,229,255,.8)) blur(.35px)";
-      glitch.style.transform = "translateX(" + ((Math.random() - 0.5) * 7 * strength) + "px)";
-      if (strength > 0.35 && performance.now() - lastDot > 70) { spawnDots(x + bend * 0.4, 3); lastDot = performance.now(); }
-      const stretch = 1 + Math.min(0.1, Math.abs(vel) * 0.016);
-      handle.style.left = (x + bend * 0.5) + "px";
-      handle.style.transform = "translate(-50%,-50%) scaleX(" + stretch + ") scaleY(" + (1 / Math.sqrt(stretch)) + ")";
-      raf = requestAnimationFrame(loop);
-    }
-    function pct(e) { return Math.max(0, Math.min(100, e.clientX / window.innerWidth * 100)); }
-    overlay.addEventListener("pointerdown", function (e) {
-      dragging = true; moved = 0; startX = e.clientX;
-      overlay.setPointerCapture(e.pointerId);
-      target = pct(e);
-    });
-    overlay.addEventListener("pointermove", function (e) {
-      if (!dragging) return;
-      moved = Math.max(moved, Math.abs(e.clientX - startX));
-      target = pct(e);
-    });
-    overlay.addEventListener("pointerup", function (e) {
-      dragging = false;
-      if (moved < 8) { target = pct(e); return; }
-      close(target < 50);
-    });
-    document.addEventListener("keydown", function esc(e) {
-      if (e.key === "Escape" && themeSliderOpen) { document.removeEventListener("keydown", esc); close(false); }
-    });
-    raf = requestAnimationFrame(loop);
-  }
   if (themeToggle) {
     themeToggle.addEventListener("click", function () {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
-        return;
-      }
-      openThemeSlider();
+      applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
+      themeToggle.classList.remove("is-spinning");
+      void themeToggle.offsetWidth;
+      themeToggle.classList.add("is-spinning");
+    });
+    themeToggle.addEventListener("animationend", function () {
+      themeToggle.classList.remove("is-spinning");
     });
   }
   window.addEventListener("storage", function (e) {
